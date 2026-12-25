@@ -4,14 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/OnboardingKit/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/OnboardingKit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS%20%C2%B7%20iPadOS-18%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS and iPadOS 18+">
   <img src="https://img.shields.io/badge/macOS-15%2B-000000?logo=apple" alt="macOS 15+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
 
-**OnboardingKit** gives your SwiftUI app the first-launch and after-update screens people know from Apple's own apps: a **paged intro**, a **"Welcome to" feature list** and a **"What's New" sheet** for each release. A small, tested gate decides when to show them: onboarding once, What's New once per new release, never after a bug fix update and never twice. Buttons use Liquid Glass on iOS 26 and macOS 26, and every screen switches to a two-column layout on iPad and Mac.
+**OnboardingKit** gives your SwiftUI app the first-launch and after-update screens people know from Apple's own apps: a **paged intro**, a **"Welcome to" feature list** and a **"What's New" sheet** for each release. A small, tested gate decides when to show them: onboarding once, What's New once per new release, never after a bug fix update and never twice. Buttons use Liquid Glass on iOS 26+ and macOS 26+, and every screen switches to a two-column layout on iPad and Mac.
 
 ```swift
 ContentView()
@@ -21,7 +21,7 @@ ContentView()
 
 ## Screenshots
 
-Captured from the example app on iOS 26 simulators by CI.
+Captured from the example app on iOS 27 simulators by CI.
 
 | Welcome | Paged intro | What's New |
 | :---: | :---: | :---: |
@@ -46,7 +46,7 @@ On iPad (and on the Mac) the same screens use two columns:
 - **Right release notes**: pass every release and the gate picks the newest one the user has not seen, even when the running version has no notes of its own.
 - **One-line modifiers**: `.onboarding(pages:)`, `.onboarding { … }` for your own screen, `.whatsNew(_:)`, plus `isPresented:` variants for a Help menu.
 - **Adaptive**: one column on iPhone, two columns from 700 points wide (iPad, Mac, iPhone Pro Max in landscape). Full screen on iOS, a sheet on the Mac.
-- **Liquid Glass**: `.glassProminent` and `.glass` buttons and a glass page indicator on iOS 26 and macOS 26; bordered buttons and materials on iOS 18 and macOS 15.
+- **Liquid Glass**: `.glassProminent` and `.glass` buttons and a glass page indicator on iOS 26+ and macOS 26+; bordered buttons and materials on iOS 18 and macOS 15.
 - **Injectable storage**: `UserDefaults` by default, in memory for tests and previews, or your own `OnboardingStorage` (iCloud, a server).
 - **Accessible**: Dynamic Type, VoiceOver labels for the page dots, headers marked as headers, the default action on Return.
 - **Swift 6 strict concurrency**, zero dependencies, tested with Swift Testing.
@@ -63,7 +63,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/OnboardingKit", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/OnboardingKit", from: "1.1.0")
 ]
 ```
 
@@ -248,7 +248,7 @@ pager.next()        // on the last page: isFinished == true
 | What's New | Sheet | Form sheet | Sheet |
 | Paging | Swipe | Swipe | Arrow keys, Back button |
 
-| | iOS 26 / macOS 26 | iOS 18 / macOS 15 |
+| | iOS 26+ / macOS 26+ | iOS 18 / macOS 15 |
 | --- | --- | --- |
 | Buttons | `.glassProminent`, `.glass` | `.borderedProminent`, `.bordered` |
 | Page dots | `glassEffect` capsule | `.ultraThinMaterial` capsule |
@@ -267,7 +267,7 @@ open OnboardingKitDemo.xcodeproj
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 18+, iPadOS 18+, macOS 15+ (Liquid Glass automatically on 26+)
 
 ## Contributing
